@@ -12,7 +12,7 @@ Running 100,000 trials with $1 bets:
 Current jackpot:         $    30.47
 Maximum jackpot:         $   114.00
 Total bet:               $100000.00
-Total paid:              $ 50197.16
+Total paid out:          $ 50197.16
 Target payout rate:           50.00%
 Effective payout rate:        50.20%
 Outcomes:
@@ -28,7 +28,7 @@ Running 100,000 trials with $2 bets:
 Current jackpot:         $     7.11
 Maximum jackpot:         $   249.34
 Total bet:               $200000.00
-Total paid:              $100297.14
+Total paid out:          $100297.14
 Target payout rate:           50.00%
 Effective payout rate:        50.15%
 Outcomes:
@@ -44,7 +44,7 @@ Running 100,000 trials with alternating $1 and $2 bets:
 Current jackpot:         $     6.60
 Maximum jackpot:         $   193.98
 Total bet:               $150000.00
-Total paid:              $ 74944.59
+Total paid out:          $ 74944.59
 Target payout rate:           50.00%
 Effective payout rate:        49.96%
 Outcomes:

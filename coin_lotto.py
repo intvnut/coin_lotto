@@ -22,7 +22,7 @@
 import random
 
 # Compute jackpot increment based on our target payout rate at fixed payouts.
-pay_rate = 0.5
+pay_rate = 0.50   # Ratio of dollars paid out over dollars bet
 payout_5 = 2.00   # Fixed payout on 5 heads, in dollars
 payout_4 = 0.25   # Fixed payout on 4 heads, in dollars
 jack_inc = (64 * pay_rate - (payout_5 * 6 + payout_4 * 15)) / 64
@@ -104,7 +104,7 @@ def print_stats():
   print(f"Current jackpot:         ${jackpot:9.2f}")
   print(f"Maximum jackpot:         ${max_jack:9.2f}")
   print(f"Total bet:               ${tot_bets:9.2f}")
-  print(f"Total paid:              ${tot_paid:9.2f}")
+  print(f"Total paid out:          ${tot_paid:9.2f}")
   print(f"Target payout rate:       {pay_rate*100:9.2f}%")
   print(f"Effective payout rate:    {eff_rate:9.2f}%")
   print("Outcomes:")
