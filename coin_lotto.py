@@ -39,18 +39,17 @@ tot_bets = 0
 tot_paid = 0
 tot_jack = 0
 
+# Totals paid out for different numbers of heads showing
+tot_paids = [ 0, 0, 0, 0, 0, 0, 0 ]
+
 # Track the largest jackpot we've seen
 max_jack = 0
 
 # Resets our tracking variables.
 def reset_stats():
-  global tot_heads
-  global jackpot
-  global tot_bets
-  global tot_paid
-  global tot_jack
-  global max_jack
+  global tot_heads, jackpot, tot_bets, tot_paid, tot_paids, tot_jack, max_jack
   tot_heads = [ 0, 0, 0, 0, 0, 0, 0 ]
+  tot_paids = [ 0, 0, 0, 0, 0, 0, 0 ]
   jackpot   = 0
   tot_bets  = 0
   tot_paid  = 0
@@ -74,11 +73,7 @@ def flip_coins():
 # Computes the payout based on the size of the bet and number of heads.
 # Updates the jackpot as well.
 def compute_jackpot_and_payout(bet, heads):
-  global jackpot
-  global tot_bets
-  global tot_paid
-  global tot_jack
-  global max_jack
+  global jackpot, tot_bets, tot_paid, tot_paids, tot_jack, max_jack
   jackpot += jack_inc * bet # Fixed amount per $1.00 bet goes to the jackpot
   payout = 0
 
@@ -94,8 +89,9 @@ def compute_jackpot_and_payout(bet, heads):
   elif heads == 4:
     payout = bet * payout_4 # Fixed payout for 4 heads
 
-  tot_bets += bet
-  tot_paid += payout
+  tot_bets         += bet
+  tot_paid         += payout
+  tot_paids[heads] += payout
 
   return payout
 
@@ -110,14 +106,7 @@ def print_stats():
   print("Outcomes:")
 
   for x in range(0,7):
-    payout = 0
-    if x == 4:
-      payout = tot_heads[x] * 0.25
-    elif x == 5:
-      payout = tot_heads[x] * 0.75
-    elif x == 6:
-      payout = tot_jack
-    print(f"    {x} heads:   {tot_heads[x]:6} -> ${payout:9.2f}")
+    print(f"    {x} heads:   {tot_heads[x]:6} -> ${tot_paids[x]:9.2f}")
 
   print("")
 
