@@ -23,8 +23,9 @@
 # The other bets pay out $12 and $3.75 per $64 bet. Thus, the average total
 # payout per $64 bet is $16.25 + $12 + $3.75 = $32, which meets our target.
 import random
+import sys
 
-# Compute jackpot increment based on our target payout rate at fixed payouts.
+# Our target payout rate (0 to 1) and our fixed payout schedule.
 pay_rate = 0.50   # Ratio of dollars paid out over dollars bet
 payout_n = [
   0.00,           # Fixed payout on 0 heads, in dollars
@@ -34,8 +35,18 @@ payout_n = [
   0.25,           # Fixed payout on 4 heads, in dollars
   2.00            # Fixed payout on 5 heads, in dollars
 ]
-jack_inc = (64 * pay_rate - (payout_n[5] * 6 + payout_n[4] * 15)) / 64
+
+# Compute jackpot increment based on our target payout rate at fixed payouts.
+occs     = [ 1, 6, 15, 20, 15, 6, 1 ]
+jack_inc = 64 * pay_rate
+for h in range(6):
+  jack_inc -= payout_n[h] * occs[h]
+jack_inc /= 64
+
 #print(f"jack_inc = ${jack_inc:10.7f}")
+
+if jack_inc <= 0.0:
+  sys.exit(f"Jackpot increment {jack_inc} is not positive!")
 
 # Count of how many times we saw 0 through 6 heads.
 tot_heads = [ 0, 0, 0, 0, 0, 0, 0 ]
@@ -50,7 +61,8 @@ tot_paid = 0
 # Totals paid out for different numbers of heads showing
 tot_paids = [ 0, 0, 0, 0, 0, 0, 0 ]
 
-# Track the largest jackpot we've seen
+# Track the largest and smallest jackpot we've seen
+min_jack = 1e38
 max_jack = 0
 
 # Resets our tracking variables.
@@ -80,18 +92,17 @@ def flip_coins():
 # Computes the payout based on the size of the bet and number of heads.
 # Updates the jackpot as well.
 def compute_jackpot_and_payout(bet, heads):
-  global jackpot, tot_bets, tot_paid, tot_paids, max_jack
+  global jackpot, tot_bets, tot_paid, tot_paids, min_jack, max_jack
   jackpot += jack_inc * bet # Fixed amount per $1.00 bet goes to the jackpot
   payout = 0
 
-  if max_jack < jackpot:
-    max_jack = jackpot
-
-  if heads == 6:
-    payout  = jackpot               # Jackpot paid for 6 heads...
-    jackpot = 0                     # ...and then reset.
+  if heads == 6:                        # 6 heads wins the jackpot.
+    min_jack = min(min_jack, jackpot)   # Smallest jackpot paid out
+    max_jack = max(max_jack, jackpot)   # Largest jackpot paid out
+    payout  = jackpot                   # Pay out the full jackpot...
+    jackpot = 0                         # ...and then reset it.
   else:
-    payout = bet * payout_n[heads]  # Fixed payout for fewer than 6 heads
+    payout = bet * payout_n[heads]      # Fixed payout for fewer than 6 heads
 
   tot_bets         += bet
   tot_paid         += payout
@@ -103,7 +114,8 @@ def compute_jackpot_and_payout(bet, heads):
 def print_stats():
   eff_rate = 100 * tot_paid / tot_bets
   print(f"Current jackpot:         ${jackpot:9.2f}")
-  print(f"Maximum jackpot:         ${max_jack:9.2f}")
+  print(f"Minimum jackpot paid:    ${min_jack:9.2f}")
+  print(f"Maximum jackpot paid:    ${max_jack:9.2f}")
   print(f"Total bet:               ${tot_bets:9.2f}")
   print(f"Total paid out:          ${tot_paid:9.2f}")
   print(f"Target payout rate:       {pay_rate*100:9.2f}%")
