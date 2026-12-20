@@ -11,7 +11,10 @@
 #   6     1 in 64   Jackpot. Increases by $0.25390625 by each $1 bet until won.
 #   5     6 in 64   $2.00
 #   4     15 in 64  $0.25
-# 0 - 3   42 in 64  $0
+#   3     20 in 64  $0
+#   2     15 in 64  $0
+#   1     6  in 64  $0
+#   0     1  in 64  $0
 #
 # The jackpot is variable, but averages $16.25 per $64 bet in the long run
 # assuming $1 bets. The jackpot payout is always the current jackpot total,
@@ -23,9 +26,15 @@ import random
 
 # Compute jackpot increment based on our target payout rate at fixed payouts.
 pay_rate = 0.50   # Ratio of dollars paid out over dollars bet
-payout_5 = 2.00   # Fixed payout on 5 heads, in dollars
-payout_4 = 0.25   # Fixed payout on 4 heads, in dollars
-jack_inc = (64 * pay_rate - (payout_5 * 6 + payout_4 * 15)) / 64
+payout_n = [
+  0.00,           # Fixed payout on 0 heads, in dollars
+  0.00,           # Fixed payout on 1 heads, in dollars
+  0.00,           # Fixed payout on 2 heads, in dollars
+  0.00,           # Fixed payout on 3 heads, in dollars
+  0.25,           # Fixed payout on 4 heads, in dollars
+  2.00            # Fixed payout on 5 heads, in dollars
+]
+jack_inc = (64 * pay_rate - (payout_n[5] * 6 + payout_n[4] * 15)) / 64
 #print(f"jack_inc = ${jack_inc:10.7f}")
 
 # Count of how many times we saw 0 through 6 heads.
@@ -79,12 +88,10 @@ def compute_jackpot_and_payout(bet, heads):
     max_jack = jackpot
 
   if heads == 6:
-    payout    = jackpot
-    jackpot   = 0
-  elif heads == 5:
-    payout = bet * payout_5 # Fixed payout for 5 heads
-  elif heads == 4:
-    payout = bet * payout_4 # Fixed payout for 4 heads
+    payout  = jackpot               # Jackpot paid for 6 heads...
+    jackpot = 0                     # ...and then reset.
+  else:
+    payout = bet * payout_n[heads]  # Fixed payout for fewer than 6 heads
 
   tot_bets         += bet
   tot_paid         += payout
@@ -92,6 +99,7 @@ def compute_jackpot_and_payout(bet, heads):
 
   return payout
 
+# Prints a summary of all bets since the last reset_stats call.
 def print_stats():
   eff_rate = 100 * tot_paid / tot_bets
   print(f"Current jackpot:         ${jackpot:9.2f}")
@@ -108,6 +116,7 @@ def print_stats():
   print("")
 
 
+###############################################################################
 
 print("Running 100,000 trials with $1 bets:")
 reset_stats()
