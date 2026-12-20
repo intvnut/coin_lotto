@@ -9,52 +9,53 @@ Example output:
 
 ```
 Running 100,000 trials with $1 bets:
-Current jackpot:         $    30.47
-Maximum jackpot:         $   114.00
+Current jackpot:         $    26.41
+Maximum jackpot:         $    97.25
 Total bet:               $100000.00
-Total paid out:          $ 50197.16
+Total paid out:          $ 50266.47
 Target payout rate:           50.00%
-Effective payout rate:        50.20%
+Effective payout rate:        50.27%
 Outcomes:
     0 heads:     1545 -> $     0.00
-    1 heads:     9375 -> $     0.00
-    2 heads:    23609 -> $     0.00
-    3 heads:    30947 -> $     0.00
-    4 heads:    23500 -> $  5875.00
-    5 heads:     9481 -> $  7110.75
-    6 heads:     1543 -> $ 25360.16
+    1 heads:     9421 -> $     0.00
+    2 heads:    23365 -> $     0.00
+    3 heads:    31103 -> $     0.00
+    4 heads:    23441 -> $  5860.25
+    5 heads:     9521 -> $ 19042.00
+    6 heads:     1604 -> $ 25364.22
 
 Running 100,000 trials with $2 bets:
-Current jackpot:         $     7.11
-Maximum jackpot:         $   249.34
+Current jackpot:         $     4.06
+Maximum jackpot:         $   274.73
 Total bet:               $200000.00
-Total paid out:          $100297.14
+Total paid out:          $ 99476.19
 Target payout rate:           50.00%
-Effective payout rate:        50.15%
+Effective payout rate:        49.74%
 Outcomes:
-    0 heads:     1529 -> $     0.00
-    1 heads:     9547 -> $     0.00
-    2 heads:    23187 -> $     0.00
-    3 heads:    31335 -> $     0.00
-    4 heads:    23430 -> $  5857.50
-    5 heads:     9452 -> $  7089.00
-    6 heads:     1520 -> $ 50774.14
+    0 heads:     1580 -> $     0.00
+    1 heads:     9463 -> $     0.00
+    2 heads:    23594 -> $     0.00
+    3 heads:    31264 -> $     0.00
+    4 heads:    23318 -> $ 11659.00
+    5 heads:     9260 -> $ 37040.00
+    6 heads:     1521 -> $ 50777.19
 
 Running 100,000 trials with alternating $1 and $2 bets:
-Current jackpot:         $     6.60
-Maximum jackpot:         $   193.98
+Current jackpot:         $     3.55
+Maximum jackpot:         $   202.87
 Total bet:               $150000.00
-Total paid out:          $ 74944.59
+Total paid out:          $ 74808.63
 Target payout rate:           50.00%
-Effective payout rate:        49.96%
+Effective payout rate:        49.87%
 Outcomes:
-    0 heads:     1523 -> $     0.00
-    1 heads:     9468 -> $     0.00
-    2 heads:    23347 -> $     0.00
-    3 heads:    31247 -> $     0.00
-    4 heads:    23461 -> $  5865.25
-    5 heads:     9325 -> $  6993.75
-    6 heads:     1629 -> $ 38079.34
+    0 heads:     1526 -> $     0.00
+    1 heads:     9436 -> $     0.00
+    2 heads:    23335 -> $     0.00
+    3 heads:    31199 -> $     0.00
+    4 heads:    23701 -> $  8892.25
+    5 heads:     9283 -> $ 27834.00
+    6 heads:     1520 -> $ 38082.38
+
 ```
 
 If you want to watch trials one at a time, you can write your own main that
