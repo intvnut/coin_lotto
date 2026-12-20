@@ -37,7 +37,7 @@ payout_n = [
   0.00            # Initial value of the jackpot after a win.
 ]
 
-# Compute jackpot increment based on our target payout rate at fixed payouts.
+# Compute jackpot increment based on our target payout rate and fixed payouts.
 occs     = [ 1, 6, 15, 20, 15, 6, 1 ]
 jack_inc = 64 * pay_rate
 for h in range(7):
