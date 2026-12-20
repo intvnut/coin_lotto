@@ -33,17 +33,16 @@ payout_n = [
   0.00,           # Fixed payout on 2 heads, in dollars
   0.00,           # Fixed payout on 3 heads, in dollars
   0.25,           # Fixed payout on 4 heads, in dollars
-  2.00            # Fixed payout on 5 heads, in dollars
+  2.00,           # Fixed payout on 5 heads, in dollars
+  0.00            # Initial value of the jackpot after a win.
 ]
 
 # Compute jackpot increment based on our target payout rate at fixed payouts.
 occs     = [ 1, 6, 15, 20, 15, 6, 1 ]
 jack_inc = 64 * pay_rate
-for h in range(6):
+for h in range(7):
   jack_inc -= payout_n[h] * occs[h]
 jack_inc /= 64
-
-#print(f"jack_inc = ${jack_inc:10.7f}")
 
 if jack_inc <= 0.0:
   sys.exit(f"Jackpot increment {jack_inc} is not positive!")
@@ -52,18 +51,18 @@ if jack_inc <= 0.0:
 tot_heads = [ 0, 0, 0, 0, 0, 0, 0 ]
 
 # The jackpot starts at 0, and grows by $0.25 with each $1 bet.
-jackpot  = 0
+jackpot   = payout_n[6]
 
 # Track the total amount bet, and the total paid out.
-tot_bets = 0
-tot_paid = 0
+tot_bets  = 0
+tot_paid  = 0
 
 # Totals paid out for different numbers of heads showing
 tot_paids = [ 0, 0, 0, 0, 0, 0, 0 ]
 
 # Track the largest and smallest jackpot we've seen
-min_jack = 1e38
-max_jack = 0
+min_jack  = 1e38
+max_jack  = 0
 
 # Resets our tracking variables.
 def reset_stats():
@@ -93,14 +92,14 @@ def flip_coins():
 # Updates the jackpot as well.
 def compute_jackpot_and_payout(bet, heads):
   global jackpot, tot_bets, tot_paid, tot_paids, min_jack, max_jack
-  jackpot += jack_inc * bet # Fixed amount per $1.00 bet goes to the jackpot
-  payout = 0
+  jackpot += jack_inc * bet   # Fixed amount per $1.00 bet goes to the jackpot.
+  payout   = 0
 
   if heads == 6:                        # 6 heads wins the jackpot.
     min_jack = min(min_jack, jackpot)   # Smallest jackpot paid out
     max_jack = max(max_jack, jackpot)   # Largest jackpot paid out
-    payout  = jackpot                   # Pay out the full jackpot...
-    jackpot = 0                         # ...and then reset it.
+    payout   = jackpot                  # Pay out the full jackpot...
+    jackpot  = payout_n[heads]          # ...and then reset it.
   else:
     payout = bet * payout_n[heads]      # Fixed payout for fewer than 6 heads
 

@@ -76,6 +76,24 @@ payout_n = [
   0.00,           # Fixed payout on 2 heads, in dollars
   0.00,           # Fixed payout on 3 heads, in dollars
   0.25,           # Fixed payout on 4 heads, in dollars
-  2.00            # Fixed payout on 5 heads, in dollars
+  2.00,           # Fixed payout on 5 heads, in dollars
+  0.00            # Initial value of the jackpot after a win.
 ]
 ```
+
+The final row in `payout_n` is interesting. It sets the _minimum_ jackpot
+that will be awarded. This is the amount the jackpot resets to. By default
+it's $0.00.
+
+If you set this number larger than $0.00, you'll notice that the lotto
+doesn't quite meet its payout rate when you mix in bets that aren't $1.00.
+This is due to the fact that the jackpot payout doesn't change with the size
+of the bet.
+
+The code that computes the jackpot increment assumes all fixed payouts scale
+with the size of the bet, including the initial value of the jackpot. Because
+the initial value of the jackpot doesn't get scaled based on the size of the
+bet, the jackpot increment will be a little off when a different-sized bet
+wins the jackpot.
+
+The effect is small, but real.
