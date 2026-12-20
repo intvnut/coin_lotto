@@ -37,7 +37,6 @@ jackpot  = 0
 # Track the total amount bet, and the total paid out.
 tot_bets = 0
 tot_paid = 0
-tot_jack = 0
 
 # Totals paid out for different numbers of heads showing
 tot_paids = [ 0, 0, 0, 0, 0, 0, 0 ]
@@ -47,13 +46,12 @@ max_jack = 0
 
 # Resets our tracking variables.
 def reset_stats():
-  global tot_heads, jackpot, tot_bets, tot_paid, tot_paids, tot_jack, max_jack
+  global tot_heads, jackpot, tot_bets, tot_paid, tot_paids, max_jack
   tot_heads = [ 0, 0, 0, 0, 0, 0, 0 ]
   tot_paids = [ 0, 0, 0, 0, 0, 0, 0 ]
   jackpot   = 0
   tot_bets  = 0
   tot_paid  = 0
-  tot_jack  = 0
   max_jack  = 0
 
 # Flips the coin 6 times and returns how many heads were showing.
@@ -73,7 +71,7 @@ def flip_coins():
 # Computes the payout based on the size of the bet and number of heads.
 # Updates the jackpot as well.
 def compute_jackpot_and_payout(bet, heads):
-  global jackpot, tot_bets, tot_paid, tot_paids, tot_jack, max_jack
+  global jackpot, tot_bets, tot_paid, tot_paids, max_jack
   jackpot += jack_inc * bet # Fixed amount per $1.00 bet goes to the jackpot
   payout = 0
 
@@ -81,7 +79,6 @@ def compute_jackpot_and_payout(bet, heads):
     max_jack = jackpot
 
   if heads == 6:
-    tot_jack += jackpot
     payout    = jackpot
     jackpot   = 0
   elif heads == 5:
